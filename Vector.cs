@@ -12,7 +12,7 @@ namespace Vector
         private const int DEFAULT_CAPACITY = 10;
 
         // This array represents the internal data structure wrapped by the vector class.
-        // In fact, all the elements are to be stored in this private  array. 
+        // In fact, all the elements are to be stored in this private  array.
         // You will just write extra functionality (methods) to make the work with the array more convenient for the user.
         private T[] data = new T[capacity];
 
@@ -26,20 +26,23 @@ namespace Vector
         }
 
         // This is the implementation of the default constructor
-        public Vector() : this(DEFAULT_CAPACITY) { }
+        public Vector()
+            : this(DEFAULT_CAPACITY) { }
 
-        // An Indexer is a special type of property that allows a class or structure to be accessed the same way as array for its internal collection. 
+        // An Indexer is a special type of property that allows a class or structure to be accessed the same way as array for its internal collection.
         // For example, introducing the following indexer you may address an element of the vector as vector[i] or vector[0] or ...
         public T this[int index]
         {
             get
             {
-                if (index >= Count || index < 0) throw new IndexOutOfRangeException();
+                if (index >= Count || index < 0)
+                    throw new IndexOutOfRangeException();
                 return data[index];
             }
             set
             {
-                if (index >= Count || index < 0) throw new IndexOutOfRangeException();
+                if (index >= Count || index < 0)
+                    throw new IndexOutOfRangeException();
                 data[index] = value;
             }
         }
@@ -50,7 +53,8 @@ namespace Vector
         private void ExtendData(int extraCapacity)
         {
             T[] newData = new T[Capacity + extraCapacity];
-            for (int i = 0; i < Count; i++) newData[i] = data[i];
+            for (int i = 0; i < Count; i++)
+                newData[i] = data[i];
             data = newData;
         }
 
@@ -58,7 +62,8 @@ namespace Vector
         // If the internal array is out of capacity, its capacity is first extended to fit the new element.
         public void Add(T element)
         {
-            if (Count == Capacity) ExtendData(DEFAULT_CAPACITY);
+            if (Count == Capacity)
+                ExtendData(DEFAULT_CAPACITY);
             data[Count] = element;
             Count++;
         }
@@ -71,15 +76,18 @@ namespace Vector
         {
             for (var i = 0; i < Count; i++)
             {
-                if (data[i].Equals(element)) return i;
+                if (EqualityComparer<T>.Default.Equals(data[i], element))
+                    return i;
             }
             return -1;
         }
 
         public void Insert(int index, T element)
         {
-            if (index < 0 || index > Count) throw new IndexOutOfRangeException();
-            if (Count == Capacity) ExtendData(DEFAULT_CAPACITY);
+            if (index < 0 || index > Count)
+                throw new IndexOutOfRangeException();
+            if (Count == Capacity)
+                ExtendData(DEFAULT_CAPACITY);
             for (var i = Count; i > index; i--)
             {
                 data[i] = data[i - 1];
@@ -88,8 +96,13 @@ namespace Vector
             Count++;
         }
 
+        // Sets Count to 0 and clears all elements from the internal array.
+        // Each slot is reset to the default value for type T (null for reference types, 0 for value types).
+        // This ensures elements are not just hidden behind Count but are truly removed from memory.
         public void Clear()
         {
+            for (int i = 0; i < Count; i++)
+                data[i] = default!;
             Count = 0;
         }
 
@@ -99,28 +112,29 @@ namespace Vector
             {
                 return true;
             }
-            return false; 
+            return false;
         }
 
         public bool Remove(T element)
         {
             int index = IndexOf(element);
-            if (index == -1) return false;
+            if (index == -1)
+                return false;
             RemoveAt(index);
             return true;
         }
 
         public void RemoveAt(int index)
         {
-           if(index < 0 || index >= Count)
+            if (index < 0 || index >= Count)
             {
                 throw new IndexOutOfRangeException();
             }
-            for(var i = index; i < Count - 1; i++)
+            for (var i = index; i < Count - 1; i++)
             {
                 data[i] = data[i + 1];
             }
-            data[Count - 1] = default(T);
+            data[Count - 1] = default!;
             Count--;
         }
 
@@ -131,11 +145,11 @@ namespace Vector
             for (int i = 0; i < Count; i++)
             {
                 sb.Append(data[i]);
-                if (i < Count - 1) sb.Append(',');
+                if (i < Count - 1)
+                    sb.Append(',');
             }
             sb.Append(']');
             return sb.ToString();
         }
-
     }
 }
